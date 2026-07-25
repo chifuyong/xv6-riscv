@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "xv6-gdb",
+            "type": "cppdbg",
+            "request": "launch",
+            // 这里的路径指向编译生成的内核文件
+            "program": "${workspaceFolder}/kernel/kernel",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            // 填写你本地的交叉编译 gdb 路径，通常是这个：
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            // 重点：连接到 qemu 开启的端口（通常是 26000 或 1234）
+            "miDebuggerServerAddress": "127.0.0.1:26000",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}

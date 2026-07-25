@@ -180,7 +180,8 @@ qemu: check-qemu-version $K/kernel fs.img
 .gdbinit: .gdbinit.tmpl-riscv
 	sed "s/:1234/:$(GDBPORT)/" < $^ > $@
 
-qemu-gdb: $K/kernel .gdbinit fs.img
+# 使用 vscode 调试的时候要去掉 .gdbinit 文件的生成，否则vscode还会取连接端口，导致无法调试
+qemu-gdb: $K/kernel fs.img
 	@echo "*** Now run 'gdb' in another window." 1>&2
 	$(QEMU) $(QEMUOPTS) -S $(QEMUGDB)
 

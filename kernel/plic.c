@@ -4,10 +4,7 @@
 #include "riscv.h"
 #include "defs.h"
 
-//
-// the riscv Platform Level Interrupt Controller (PLIC).
-//
-
+// riscv 平台级中断控制器 (PLIC)。
 void
 plicinit(void)
 {

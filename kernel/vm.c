@@ -68,17 +68,18 @@ kvminit(void)
   kernel_pagetable = kvmmake();
 }
 
-// Switch the current CPU's h/w page table register to
-// the kernel's page table, and enable paging.
+// 将当前 CPU 的硬件页表寄存器切换到内核页表，并启用分页。
 void
 kvminithart()
 {
-  // wait for any previous writes to the page table memory to finish.
+  // 等待之前对页表内存的所有写入操作完成。
+  // CPU 刚开机时处于直接访问物理内存的模式。当代码第一次将内核页表的地址写入 satp 寄存器、开启硬件分页机制时，必须立刻执行一次 sfence.vma
+  // 清空 CPU 之前在物理模式下可能产生的任何虚假缓存，强制让硬件从这一刻起，必须通过新页表来翻译所有的内存访问。
   sfence_vma();
 
   w_satp(MAKE_SATP(kernel_pagetable));
 
-  // flush stale entries from the TLB.
+  // 从 TLB 中清除过期条目。
   sfence_vma();
 }
 

@@ -336,11 +336,12 @@ r_ra()
   return x;
 }
 
-// flush the TLB.
+// 刷新TLB缓存
+// TLB（Translation Lookaside Buffer，旁路转换缓冲） 是 CPU 内部的一种高速缓存，专门用来加速虚拟地址到物理地址的转换
 static inline void
 sfence_vma()
 {
-  // the zero, zero means flush all TLB entries.
+  // zero,zero 表示刷新所有 TLB 条目。
   asm volatile("sfence.vma zero, zero");
 }
 

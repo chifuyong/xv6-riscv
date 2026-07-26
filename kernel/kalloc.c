@@ -39,10 +39,8 @@ freerange(void *pa_start, void *pa_end)
     kfree(p);
 }
 
-// Free the page of physical memory pointed at by pa,
-// which normally should have been returned by a
-// call to kalloc().  (The exception is when
-// initializing the allocator; see kinit above.)
+// 释放 pa 指向的物理内存页，通常情况下，该内存页应该由调用 
+// kalloc() 返回。（例外情况是初始化内存分配器时；参见上面的 kinit。）
 void
 kfree(void *pa)
 {
@@ -51,7 +49,7 @@ kfree(void *pa)
   if(((uint64)pa % PGSIZE) != 0 || (char*)pa < end || (uint64)pa >= PHYSTOP)
     panic("kfree");
 
-  // Fill with junk to catch dangling refs.
+  // 用垃圾数据填充以捕获悬空引用，防止野指针
   memset(pa, 1, PGSIZE);
 
   r = (struct run*)pa;
